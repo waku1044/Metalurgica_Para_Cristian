@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 export default function App() {
   // Reemplazá este número con el WhatsApp real (código de país + área + número)
-  const WHATSAPP_NUMBER = "+5493489558201";
+  const WHATSAPP_NUMBER = "5493489558201";
 
   const [formData, setFormData] = useState({
     nombre: '',
@@ -58,7 +58,7 @@ export default function App() {
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
     const texto = `Hola! Vengo desde la web.%0A*Nombre:* ${formData.nombre}%0A*Perfil:* ${formData.tipoCliente}%0A*Servicio de interés:* ${formData.servicio}%0A*Consulta:* ${formData.mensaje}`;
-    window.open(`https://wa.me${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
   };
 
   return (
