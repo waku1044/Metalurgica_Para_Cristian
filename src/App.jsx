@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Logo from '../public/Logo.png';
 
 export default function App() {
   // Reemplazá este número con el WhatsApp real (código de país + área + número)
@@ -11,28 +12,7 @@ export default function App() {
     mensaje: ''
   });
 
-  const servicios = [
-    {
-      titulo: "Estructuras Metálicas y Galpones",
-      descripcion: "Diseño, fabricación y montaje de naves industriales, techos parabólicos, entrepisos y refuerzos estructurales de gran envergadura.",
-      icono: "🏗️"
-    },
-    {
-      titulo: "Corte, Plegado y Mecanizado",
-      descripcion: "Procesamiento de chapas y perfiles a medida con alta precisión. Fabricación de piezas seriadas y componentes según plano.",
-      icono: "⚙️"
-    },
-    {
-      titulo: "Mantenimiento Industrial y Soldadura",
-      descripcion: "Reparación de maquinaria, montaje de cañerías, paradas de planta y soldaduras especiales (MIG, TIG y electrodo revestido).",
-      icono: "🔥"
-    },
-    {
-      titulo: "Herrería de Obra y Portones",
-      descripcion: "Frentes, rejas de seguridad, escaleras metálicas, cerramientos y portones corredizos o levadizos para comercios y hogares.",
-      icono: "🚪"
-    }
-  ];
+  
 
   const proyectos = [
     {
@@ -67,13 +47,15 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-amber-500 rounded flex items-center justify-center font-bold text-slate-900">
-              M
-            </div>
-            <span className="font-extrabold text-xl tracking-wider uppercase">
-              Metalúrgica <span className="text-amber-500">Pro</span>
-            </span>
-          </div>
+  <div className="w-28 h-28 rounded overflow-hidden flex items-center justify-center">
+    <img 
+      src={Logo} 
+      alt="Logo" 
+      className="w-full h-full object-contain" 
+    />
+  </div>
+</div>
+
 
           <nav className="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
             <a href="#servicios" className="hover:text-amber-400 transition">Servicios</a>
@@ -146,25 +128,78 @@ export default function App() {
 
       {/* SERVICIOS */}
       <section id="servicios" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">Nuestros Servicios</h2>
-          <p className="text-slate-600 mt-3 text-lg">
-            Contamos con maquinaria propia y personal calificado para resolver proyectos de cualquier escala.
-          </p>
-        </div>
+        <section className="py-16 px-4 max-w-6xl mx-auto">
+  {/* Encabezado centrado */}
+  <div className="text-center max-w-2xl mx-auto mb-12">
+    <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+      Nuestros Servicios
+    </h2>
+    <p className="text-slate-600 mt-3 text-lg">
+      Contamos con maquinaria propia y personal calificado para resolver proyectos de cualquier escala.
+    </p>
+  </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {servicios.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 hover:shadow-md hover:border-amber-400 transition"
-            >
-              <div className="text-4xl mb-4">{item.icono}</div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">{item.titulo}</h3>
-              <p className="text-slate-600 leading-relaxed">{item.descripcion}</p>
-            </div>
-          ))}
-        </div>
+  {/* Grilla de tarjetas (2 columnas en tablet/PC, 1 en celular) */}
+  <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+    <li className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-start space-x-4">
+      <div className="bg-amber-500/10 text-amber-600 p-3 rounded-lg font-bold shrink-0">
+        01
+      </div>
+      <div>
+        <h3 className="font-bold text-lg text-slate-900">
+          Fabricación de artículos deportivos
+        </h3>
+        <p className="text-slate-600 text-sm mt-1">
+          Diseño y producción a medida de equipamiento y estructuras para entrenamiento y deporte.
+        </p>
+      </div>
+    </li>
+
+    <li className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-start space-x-4">
+      <div className="bg-amber-500/10 text-amber-600 p-3 rounded-lg font-bold shrink-0">
+        02
+      </div>
+      <div>
+        <h3 className="font-bold text-lg text-slate-900">
+          Venta mayorista de esparcimiento y deportes
+        </h3>
+        <p className="text-slate-600 text-sm mt-1">
+          Abastecimiento directo de fábrica para gimnasios, clubes, instituciones y comercios.
+        </p>
+      </div>
+    </li>
+
+    <li className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-start space-x-4">
+      <div className="bg-amber-500/10 text-amber-600 p-3 rounded-lg font-bold shrink-0">
+        03
+      </div>
+      <div>
+        <h3 className="font-bold text-lg text-slate-900">
+          Venta minorista de equipos deportivos
+        </h3>
+        <p className="text-slate-600 text-sm mt-1">
+          Equipamiento profesional y accesorios resistentes para particulares y entrenamiento en casa.
+        </p>
+      </div>
+    </li>
+
+    <li className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-start space-x-4">
+      <div className="bg-amber-500/10 text-amber-600 p-3 rounded-lg font-bold shrink-0">
+        04
+      </div>
+      <div>
+        <h3 className="font-bold text-lg text-slate-900">
+          Reparación y mantenimiento metalúrgico
+        </h3>
+        <p className="text-slate-600 text-sm mt-1">
+          Restauración, soldadura y ajuste de estructuras y productos metálicos (excepto maquinaria y equipo).
+        </p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+
       </section>
 
       {/* PROYECTOS REALIZADOS */}
@@ -234,9 +269,9 @@ export default function App() {
               Completá los datos y enviá tu consulta directo a nuestro WhatsApp técnico. Si tenés planos o medidas aproximadas, podés adjuntarlos en el chat.
             </p>
             <div className="mt-8 space-y-3 text-slate-700">
-              <p><strong>📍 Taller:</strong> Parque Industrial / Dirección de la empresa</p>
+              <p><strong>📍 Taller:</strong> ECUADOR 2821</p>
               <p><strong>🕒 Horarios:</strong> Lunes a Viernes de 8:00 a 17:00 hs</p>
-              <p><strong>✉️ Email:</strong> presupuestos@metalurgicapro.com</p>
+              <p><strong>✉️ Email:</strong> Cristianbarreto1904@gmail.com</p>
             </div>
           </div>
 
